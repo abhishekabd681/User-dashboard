@@ -1,0 +1,34 @@
+<div class="header">
+  <h2>Users Dashboard</h2>
+  <div class="controls">
+    <button class="primary" (click)="openAddUserModal()">Add User</button>
+  </div>
+</div>
+
+<div class="layout-row">
+  <div class="card" style="flex:1;">
+    <h4>Users</h4>
+    <table class="table">
+      <thead>
+        <tr><th>Name</th><th>Email</th><th>Role</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of users">
+          <td>{{u.name}}</td>
+          <td>{{u.email}}</td>
+          <td>{{u.role}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card chart-area">
+    <h4>Role distribution</h4>
+    <canvas #chartCanvas width="300" height="300"></canvas>
+    <div style="margin-top:8px; font-size:13px; color:var(--muted)">
+      Admins: {{roleCounts.Admin}} • Editors: {{roleCounts.Editor}} • Viewers: {{roleCounts.Viewer}}
+    </div>
+  </div>
+</div>
+
+<ng-template #modalContainer></ng-template>

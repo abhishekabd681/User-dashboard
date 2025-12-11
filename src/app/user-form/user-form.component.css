@@ -1,0 +1,8 @@
+.modal h3 {
+  margin: 0 0 8px 0;
+}
+label {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}

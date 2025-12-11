@@ -1,0 +1,36 @@
+<div class="modal-backdrop" (click)="close()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <h3 style="margin:0 0 12px 0;">Add User</h3>
+
+    <div class="form-field">
+      <label>Name</label>
+      <input type="text" [formControl]="name" placeholder="Full name" />
+      <div *ngIf="name?.touched && name?.invalid" class="error">
+        <div *ngIf="name?.errors?.['required']">Name is required</div>
+        <div *ngIf="name?.errors?.['minlength']">Name must be at least 2 characters</div>
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label>Email</label>
+      <input type="email" [formControl]="email" placeholder="user@example.com" />
+      <div *ngIf="email?.touched && email?.invalid" class="error">
+        <div *ngIf="email?.errors?.['required']">Email is required</div>
+        <div *ngIf="email?.errors?.['email']">Enter a valid email</div>
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label>Role</label>
+      <select [formControl]="role">
+        <option *ngFor="let r of roles" [value]="r">{{r}}</option>
+      </select>
+      <div *ngIf="role?.touched && role?.invalid" class="error">Role is required</div>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+      <button class="ghost" (click)="close()">Cancel</button>
+      <button class="primary" (click)="submit()">Add</button>
+    </div>
+  </div>
+</div>
